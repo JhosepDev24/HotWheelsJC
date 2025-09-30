@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #0a0e2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Galaxia romántica */
+        .galaxy {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            z-index: -1;
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        /* Nebulosa romántica */
+        .nebula {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 105, 180, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 60%, rgba(147, 112, 219, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 70%, rgba(255, 192, 203, 0.15) 0%, transparent 50%);
+            animation: nebulaFloat 25s ease-in-out infinite;
+        }
+
+        @keyframes nebulaFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(-10px, 10px) scale(1.02);
+            }
+            50% {
+                transform: translate(5px, -5px) scale(0.98);
+            }
+            75% {
+                transform: translate(10px, 5px) scale(1.01);
+            }
+        }
+
+        /* Contenedor principal */
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+            max-width: 90%;
+        }
+
+        .title {
+            color: #ffccff;
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 
+                0 0 10px rgba(255, 102, 204, 0.8),
+                0 0 20px rgba(255, 102, 204, 0.6);
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Botón mejorado */
+        .btn-iniciar {
+            display: inline-block;
+            padding: 1.2rem 2.5rem;
+            background: linear-gradient(135deg, #ff66aa, #cc3366);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(255, 102, 170, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        .btn-iniciar:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(255, 102, 170, 0.7);
+            background: linear-gradient(135deg, #ff80bf, #d94d7a);
+        }
+
+        .btn-iniciar:active {
+            transform: translateY(-2px);
+        }
+
+        .btn-iniciar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .btn-iniciar:hover::before {
+            left: 100%;
+        }
+
+        /* Corazones flotantes */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff66aa;
+            transform: rotate(45deg);
+            opacity: 0;
+            animation: floatUp 8s linear infinite;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff66aa;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: -10px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: rotate(45deg) translateY(0) scale(0);
+            }
+            10% {
+                opacity: 1;
+                transform: rotate(45deg) translateY(-20px) scale(1);
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 0;
+                transform: rotate(45deg) translateY(-100vh) scale(0.5);
+            }
+        }
+
+        /* Responsive para móviles */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .btn-iniciar {
+                padding: 1rem 2rem;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .btn-iniciar {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo de galaxia -->
+    <div class="galaxy">
+        <div class="stars" id="stars-container"></div>
+        <div class="nebula"></div>
+    </div>
+    
+    <!-- Corazones flotantes -->
+    <div class="hearts" id="hearts-container"></div>
+    
+    <!-- Contenido principal -->
+    <div class="container">
+        <h1 class="title">Para Ti ❤️</h1>
+        <a href="home.html" class="btn-iniciar">Haz Click Aquí</a>
+    </div>
+
+    <script>
+        // Crear estrellas
+        function crearEstrellas() {
+            const starsContainer = document.getElementById('stars-container');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 3;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                
+                // Posición aleatoria
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                
+                // Brillo aleatorio
+                star.style.opacity = Math.random() * 0.7 + 0.3;
+                
+                // Duración de animación aleatoria
+                star.style.animationDuration = (Math.random() * 10 + 5) + 's';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        // Crear corazones flotantes
+        function crearCorazon() {
+            const heartsContainer = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Posición aleatoria
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            
+            // Tamaño aleatorio
+            const size = Math.random() * 15 + 10;
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            
+            // Color aleatorio (tonos rosados/rojos)
+            const hue = Math.floor(Math.random() * 20) + 330; // 330-350 (tonos rosados)
+            heart.style.background = `hsl(${hue}, 100%, 70%)`;
+            heart.style.setProperty('--heart-color', `hsl(${hue}, 100%, 70%)`);
+            
+            heartsContainer.appendChild(heart);
+            
+            // Eliminar el corazón después de que termine la animación
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+        
+        // Crear múltiples corazones
+        function crearCorazones() {
+            for (let i = 0; i < 10; i++) {
+                setTimeout(crearCorazon, i * 300);
+            }
+        }
+        
+        // Iniciar la creación de corazones periódicamente
+        function iniciarCorazones() {
+            crearCorazones();
+            setInterval(crearCorazones, 5000);
+        }
+        
+        // Inicialización cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            crearEstrellas();
+            iniciarCorazones();
+        });
+    </script>
+</body>
+</html>
